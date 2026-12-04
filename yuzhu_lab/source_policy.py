@@ -22,6 +22,7 @@ import json
 import os
 import re
 import threading
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -299,6 +300,7 @@ class SourcePolicy:
         seen: set[Path] = set()
         for prefix in self.protected_prefixes:
             base = self.root / prefix
+            candidates: Iterable[Path]
             if base.is_file():
                 candidates = [base]
             elif base.is_dir():
