@@ -9,3 +9,4 @@ pydantic>=2.6
 sentence-transformers>=3.0
 faiss-cpu>=1.8
 bm25s>=0.2
+jieba==0.42.1

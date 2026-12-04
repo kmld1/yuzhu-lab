@@ -2,7 +2,7 @@
 
 ## 报告漏洞
 
-请通过仓库托管平台的**私有安全报告**渠道联系维护者。不要在公开 issue 中粘贴
+请通过[GitHub 私下报告](https://github.com/kmld1/yuzhu-lab/security/advisories/new)渠道联系维护者。不要在公开 issue 中粘贴
 Token、凭据、评测题目、评测答案或可利用细节。
 
 报告中请包含：

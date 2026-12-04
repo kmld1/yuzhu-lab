@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased · maintenance
+
+- 声明 BM25 分词直接依赖 jieba，补充独立 CPU 锁和确定性公开示例。
+- 区分维护源码检出、冻结 v1.0.0 ZIP 与需要自备 GPU/Adapter 的 Runtime。
+
 ## v1.0.0（source-only public release）
 
 ### Added
