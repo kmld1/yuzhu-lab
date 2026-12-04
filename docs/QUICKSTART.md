@@ -38,8 +38,7 @@ python -m yuzhu_lab.harness.agent.cli run \
   --audit-log .yuzhu/agent_audit.jsonl
 ```
 
-没有本地 Runtime 时，可把 `--runtime-url` 指向任何兼容的
-Anthropic/OpenAI 风格模型端点。Harness 默认关闭命令执行；需要时显式传
+没有本地 Runtime 时，`--runtime-url` 需要指向实现 `GET /health`、`POST /v1/messages` 和 `POST /v1/messages/count_tokens` 的兼容端点。仅提供 OpenAI Chat Completions 的服务无法直接用于此 Harness。Harness 默认关闭命令执行；需要时显式传
 `--allow-execute`，并且只应在隔离工作区使用。
 
 ## 4. 构建 RAG 索引

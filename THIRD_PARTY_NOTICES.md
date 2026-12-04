@@ -21,6 +21,7 @@
 | sentence-transformers | 6.1.0 | Apache-2.0 | Embedding / Reranker |
 | faiss-cpu | 1.15.1 | MIT | 向量索引 |
 | bm25s | 0.3.13 | MIT | 关键词检索 |
+| jieba | 0.42.1（维护源码） | MIT | BM25 中文分词 |
 
 ## 模型与权重（不随仓库分发）
 

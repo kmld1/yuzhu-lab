@@ -1,0 +1,18 @@
+name: Bug report
+description: Report a reproducible problem using synthetic data.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version and platform
+      description: Include the release tag or commit and system architecture.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps, expected behavior, and actual behavior
+      description: Use synthetic inputs. Redact paths, credentials, and personal details.
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+# Public, model-free RAG, Harness, MCP and HTTP protocol checks.
+numpy>=1.26
+fastapi>=0.110
+httpx>=0.27
+pydantic>=2.6
+faiss-cpu>=1.8
+bm25s>=0.2
+jieba==0.42.1
