@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import tempfile
 import unittest
@@ -237,20 +238,25 @@ class SourcePolicyTest(unittest.TestCase):
         self.assertFalse(missing.allowed)
         self.assertEqual(missing.code, MISSING_PROVENANCE)
 
-    def test_junction_into_eval_and_outside_are_denied(self) -> None:
+    def test_directory_links_into_eval_and_outside_are_denied(self) -> None:
         link_eval = self.fx.root / "link_eval"
         link_out = self.fx.root / "link_out"
         for link, target in (
             (link_eval, self.fx.root / "eval"),
             (link_out, self.fx.outside),
         ):
-            creation = subprocess.run(
-                ["cmd", "/c", "mklink", "/J", str(link), str(target)],
-                capture_output=True,
-                text=True,
-            )
-            if creation.returncode != 0:
-                self.skipTest(f"junction creation unavailable: {creation.stderr.strip()}")
+            if os.name == "nt":
+                creation = subprocess.run(
+                    ["cmd", "/c", "mklink", "/J", str(link), str(target)],
+                    capture_output=True,
+                    text=True,
+                )
+                if creation.returncode != 0:
+                    self.skipTest(
+                        f"junction creation unavailable: {creation.stderr.strip()}"
+                    )
+            else:
+                link.symlink_to(target, target_is_directory=True)
         for candidate in ("link_eval/sft_eval_v2.jsonl", "link_out/secret.py"):
             with self.subTest(candidate=candidate):
                 decision = self.policy.check_relative(candidate, require_exists=True)

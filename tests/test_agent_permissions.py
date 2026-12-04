@@ -35,8 +35,12 @@ class WorkspaceGuardTest(unittest.TestCase):
         self.assertEqual(caught.exception.code, "PATH_OUTSIDE_WORKSPACE")
 
     def test_absolute_outside_denied(self) -> None:
+        outside = TempWorkspace()
+        self.addCleanup(outside.close)
+        target = outside.path / "unrelated.txt"
+        target.write_text("synthetic outside data", encoding="utf-8")
         with self.assertRaises(PathViolation) as caught:
-            self.guard.resolve("C:/Windows/win.ini", must_exist=False)
+            self.guard.resolve(str(target.resolve()), must_exist=True)
         self.assertEqual(caught.exception.code, "PATH_OUTSIDE_WORKSPACE")
 
     def test_unc_path_denied(self) -> None:
